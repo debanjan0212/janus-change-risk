@@ -1,0 +1,35 @@
+# The default rules. Copy this file, change it, and check it with `janus validate my-rules.yaml`.
+# Points add up to a score from 0 to 100. A misspelt setting is an error, never a silent default.
+
+# Where each tool that changes something starts. A tool that is not listed starts at points.unknown_tool.
+tools:
+  kubernetes.restart_deployment: 20
+
+# Namespaces where a mistake hurts the most. Shell-style patterns: prod* matches prod and prod-eu.
+sensitive: ["prod*", "live*", "kube-system", "argocd", "identity"]
+
+# Monday is 0. A change outside these hours has fewer people around to notice a problem.
+working_hours:
+  timezone: UTC
+  start: 9
+  end: 18
+  days: [0, 1, 2, 3, 4]
+
+# Dates when nothing should change. Each one needs a start, an end and a reason, for example:
+#   - { start: "2026-12-24T00:00:00+00:00", end: "2027-01-02T00:00:00+00:00", why: "year-end freeze" }
+freezes: []
+
+points:
+  unknown_tool: 40
+  sensitive_place: 30
+  one_copy: 25
+  copies_not_known: 10
+  not_all_healthy: 10
+  outside_working_hours: 15
+  freeze: 40
+  changed_recently: 15
+  failures_recently: 10
+
+# The score where the level becomes medium, and where it becomes high.
+medium_from: 30
+high_from: 60

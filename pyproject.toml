@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "janus-change-risk"
+version = "0.1.0"
+description = "How risky is this change, right now? A score, a level and the reasons, from plain rules. No model is asked."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# tzdata: so working hours in a named time zone work on machines that ship no time zone files (slim images, Windows).
+dependencies = ["pydantic>=2.12,<3", "PyYAML>=6.0.2,<7", "tzdata>=2025.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "ruff==0.17.6", "setuptools>=77"]
+
+[project.scripts]
+janus = "janus_risk.cli:main"
+
+[tool.setuptools]
+packages = ["janus_risk"]
+
+[tool.setuptools.package-data]
+janus_risk = ["packs/*.yaml"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "BLE"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["janus_risk"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
